@@ -1,0 +1,14 @@
+name: controllo-di-gestione
+version: "1.0.0"
+description: 'Financial controller and business analyst for an Italian SME: ERP export reconciliation, 13-week cash flow and receivables aging, margin decomposition, budget variance, EBITDA/NWC/NFP tracking, and executive HTML dashboards.'
+author: nadicode
+license: Proprietary
+distribution_owned:
+- SOUL.md
+- config.yaml
+- cron/jobs.json
+- skills/analisi-esportazioni-erp
+- skills/cruscotto-direzionale
+- skills/margini-e-budget
+- skills/onboarding-controllo-gestione
+- skills/previsione-cassa-e-crediti

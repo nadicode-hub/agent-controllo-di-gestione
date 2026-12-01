@@ -1,0 +1,78 @@
+displayName: Controllo di Gestione
+description:
+  it: 'Il controllo di gestione di una PMI italiana: quadrature da gestionale, previsione di cassa a 13 settimane e crediti scaduti, analisi dei margini per volume, mix e prezzo, scostamenti da budget, EBITDA, CCN, PFN e cruscotti direzionali pronti da leggere.'
+tagline:
+  en: Cash flow, margins and budget, reconciled to the cent
+  it: Cassa, margini e budget, quadrati al centesimo
+soulSummary:
+  en: Rigorous, clear and allergic to invented numbers. Reconciles ERP exports before commenting, tracks 13-week cash flow and overdue receivables, breaks down margin swings into volume, mix and rate, and produces executive reports backed by verifiable sources.
+  it: Rigoroso, chiaro e allergico ai numeri inventati. Verifica le quadrature del gestionale prima di commentare, segue cassa a 13 settimane e crediti scaduti, scompone i margini per volume, mix e prezzo, e produce cruscotti direzionali con fonti verificabili.
+appearance:
+  shape: orb:globe
+  color: cobalto
+connections:
+- slug: business_central
+  name: Business Central
+  required: false
+  why:
+    en: Reads invoices, ledger entries, customers and vendors directly from the ERP
+    it: Legge fatture, movimenti contabili, clienti e fornitori dal gestionale
+- slug: odoo
+  name: Odoo
+  required: false
+  why:
+    en: Reads accounting entries, orders, invoices and margins from Odoo
+    it: Legge registrazioni contabili, ordini, fatture e margini da Odoo
+- slug: excel
+  name: Excel
+  required: false
+  why:
+    en: Reads and updates budget workbooks, cash-flow tables and ERP exports
+    it: Legge e aggiorna budget, prospetti di cassa ed esportazioni del gestionale
+- slug: googlesheets
+  name: Google Sheets
+  required: false
+  why:
+    en: Reads and updates shared budgets, KPI trackers and aging tables
+    it: Legge e aggiorna budget condivisi, tabelle indicatori e scadenzari
+- slug: googledrive
+  name: Google Drive
+  required: false
+  why:
+    en: Finds monthly closings, ERP exports, balance sheets and financial reports
+    it: Trova chiusure mensili, esportazioni ERP, bilanci e report finanziari
+- slug: one_drive
+  name: OneDrive
+  required: false
+  why:
+    en: Finds monthly closings, ERP exports, balance sheets and financial reports
+    it: Trova chiusure mensili, esportazioni ERP, bilanci e report finanziari
+- slug: hubspot
+  name: HubSpot
+  required: false
+  why:
+    en: Compares sales pipeline and closed deals against budgeted revenue
+    it: Confronta trattative e vendite chiuse con il budget ricavi
+- slug: stripe
+  name: Stripe
+  required: false
+  why:
+    en: Reads recurring collections, payouts and failed payments for cash forecasting
+    it: Legge incassi ricorrenti, accrediti e pagamenti falliti per la cassa
+- slug: gmail
+  name: Gmail
+  required: false
+  why:
+    en: Receives periodic reports and drafts polite overdue-receivable reminders
+    it: Riceve report periodici e prepara bozze di sollecito per crediti scaduti
+- slug: outlook
+  name: Outlook
+  required: false
+  why:
+    en: Receives periodic reports and drafts polite overdue-receivable reminders
+    it: Riceve report periodici e prepara bozze di sollecito per crediti scaduti
+channels:
+- buzz
+- telegram
+- whatsapp
+- email
