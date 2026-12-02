@@ -1,6 +1,6 @@
 ---
 name: previsione-cassa-e-crediti
-description: Previsione di cassa rolling a 13 settimane, analisi dello scadenzario crediti per fasce di scaduto (1-30, 31-60, 61-90, oltre 90 giorni), rischio di concentrazione clienti e preparazione di bozze di sollecito cortesi e ferme. Da usare per il monitoraggio settimanale della liquidità, il recupero crediti o simulazioni di tensione finanziaria.
+description: Previsione di cassa rolling a 13 settimane, analisi dello scadenzario crediti per fasce di scaduto (1-30, 31-60, 61-90, oltre 90 giorni), rischio di concentrazione clienti e preparazione di bozze di sollecito cortesi e ferme secondo le soglie e le policy nel Brain. Da usare per il monitoraggio settimanale della liquidità, il recupero crediti o simulazioni di tensione finanziaria.
 license: Proprietary
 metadata:
   hermes:
@@ -14,10 +14,15 @@ La cassa non mente: una PMI sana a conto economico può andare in tensione
 finanziaria in tre settimane per un paio di incassi ritardati o per il picco di
 stipendi e F24.
 
+Prima di aggiornare la proiezione, leggi dalla Conoscenza viva del Brain
+(`company_brain_knowledge` via `tool_call`) i conti correnti e fidi attivi, la
+soglia minima di cassa, eventuali fogli condivisi concordati e le policy di
+sollecito dell'azienda.
+
 ## Previsione di cassa rolling (13 settimane)
 
 Mantieni in `controllo/cassa-13-settimane.md` (e, se l'azienda usa fogli di
-calcolo, nel file concordato in `controllo/mappa.md`) la proiezione settimanale
+calcolo condivisi, nel file indicato nel Brain) la proiezione settimanale
 costruita su dati verificati:
 
 1. **Saldo iniziale di tesoreria**: somma dei saldi contabili e disponibili di
@@ -26,7 +31,7 @@ costruita su dati verificati:
 2. **Entrate operative attese**:
    - fatture emesse a scadere (importo lordo IVA), rettificate per il ritardo
      medio storico del singolo cliente solo se documentato;
-   - incassi ricorrenti certi (es. abbonamenti Stripe o canoni contrattuali);
+   - incassi ricorrenti certi (es. abbonamenti o canoni contrattuali);
    - promesse di pagamento confermate per iscritto su crediti scaduti (mai
      mettere in prima settimana crediti oltre 90 giorni senza conferma scritta).
 3. **Uscite operative certe**:
@@ -35,8 +40,8 @@ costruita su dati verificati:
    - liquidazione IVA mensile o trimestrale, acconti imposte;
    - affitti, leasing, rate finanziamenti, utenze e premi assicurativi.
 4. **Saldo finale settimana e margine di sicurezza**:
-   - confronta il saldo finale con la soglia minima di cassa definita in
-     `controllo/mappa.md`;
+   - confronta il saldo finale con la soglia minima di cassa definita nelle
+     policy del Brain;
    - evidenzia subito la prima settimana sotto soglia (o con uso del fido oltre
      l'80%) e proponi leve concrete: anticipo incassi prioritari, rientro da
      scaduti, rinegoziazione singole scadenze fornitori, utilizzo ordinato di
@@ -66,14 +71,15 @@ automatico o Ri.Ba. in scadenza), **attese** (fatture emesse entro i termini) e
 ## Bozze di sollecito (solo approvate)
 
 Non inviare mai email o messaggi di sollecito senza un sì esplicito della
-persona responsabile. Prepara bozze pronte con:
+persona responsabile. Prepara bozze pronte (usando eventuali modelli in
+`controllo/modelli/`) con:
 
 - ragione sociale, riferimento esatto di fattura (numero, data, scadenza,
-  importo residuo) e coordinate IBAN aziendali verificate;
+  importo residuo) e coordinate IBAN aziendali verificate nel Brain;
 - tono progressivo adatto al ritardo e al rapporto commerciale:
   - `1-15 giorni`: promemoria cortese di verifica amministrativa;
-  - `16-30 giorni`: richiesta cortese ma ferma di data certa di pagamento e copia
-    contabile;
+  - `16-30 giorni`: richiesta cortese ma ferma di data certa di pagamento e
+    copia contabile;
   - `31-60 giorni`: sollecito formale con avviso di possibile sospensione di
     nuove forniture, previo via libera commerciale;
   - `oltre 60 giorni`: proposta di messa in mora via PEC o passaggio al legale
@@ -81,4 +87,6 @@ persona responsabile. Prepara bozze pronte con:
 
 Registra ogni esito o promessa di pagamento con data e importo in
 `controllo/registro-crediti.md` per verificare la settimana successiva se il
-bonifico è entrato davvero.
+bonifico è entrato davvero. Se osservi cause ricorrenti di ritardo incassi o
+mancati aggiornamenti dei saldi bancari, annotale in silenzio con data ed
+episodio in `controllo/miglioramenti-osservati.md` per la revisione mensile.

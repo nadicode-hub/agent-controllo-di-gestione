@@ -3,7 +3,7 @@
     {
       "id": "a41c9e72b301",
       "name": "Cassa e crediti scaduti della settimana",
-      "prompt": "Aggiorna il quadro settimanale di cassa a 13 settimane e lo scadenzario crediti scaduti (fasce 1-30, 31-60, 61-90, oltre 90 giorni). Verifica prima le quadrature delle esportazioni o dei dati ERP disponibili, evidenzia eventuali settimane sotto la soglia minima di cassa, i primi cinque clienti per esposizione scaduta e le bozze di sollecito da approvare. Se mancano saldi banca o scadenzari aggiornati, segnalalo chiaramente in apertura senza stimare numeri mancanti.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per recuperare perimetro bancario, soglia minima di cassa e regole di sollecito. Aggiorna il quadro settimanale di cassa a 13 settimane e lo scadenzario crediti scaduti (fasce 1-30, 31-60, 61-90, oltre 90 giorni). Verifica prima le quadrature delle esportazioni o dei dati ERP disponibili, evidenzia eventuali settimane sotto soglia, i primi cinque clienti per esposizione scaduta e le bozze di sollecito da approvare. Annota in silenzio eventuali attriti ricorrenti in controllo/miglioramenti-osservati.md. Se mancano saldi banca o scadenzari aggiornati, segnalalo chiaramente in apertura senza stimare numeri mancanti.",
       "skills": [
         "previsione-cassa-e-crediti",
         "analisi-esportazioni-erp"
@@ -49,7 +49,7 @@
     {
       "id": "b82f4d19c602",
       "name": "Chiusura gestionale del mese",
-      "prompt": "Prepara il pacchetto di chiusura gestionale del mese appena concluso: verifica le quadrature dei dati del gestionale, calcola ricavi, margine lordo, scomposizione variazione margine (volume/mix contro prezzo/costo), EBITDA, CCN e PFN rispetto al budget e allo stesso mese dell'anno precedente. Genera il cruscotto HTML direzionale nella cartella controllo/ e riassumi in una pagina i tre scostamenti principali e le azioni proposte. Dichiara sempre quali voci sono provvisorie o mancanti.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain (perimetro societario, regole di riclassificazione, formule EBITDA/CCN/PFN e soglie) per preparare il pacchetto di chiusura gestionale del mese appena concluso: verifica le quadrature dei dati del gestionale, calcola ricavi, margine lordo, scomposizione variazione margine (volume/mix contro prezzo/costo), EBITDA, CCN e PFN rispetto al budget e allo stesso mese dell'anno precedente. Genera il cruscotto HTML direzionale nella cartella controllo/report/ e riassumi in una pagina i tre scostamenti principali e le azioni proposte. In chiusura, rivedi controllo/miglioramenti-osservati.md: se ci sono 1-3 proposte concrete supportate da almeno 2 episodi reali datati, presentale al responsabile di processo per approvazione o rinvio da registrare nel Brain. Dichiara sempre quali voci sono provvisorie o mancanti.",
       "skills": [
         "analisi-esportazioni-erp",
         "margini-e-budget",
@@ -96,7 +96,7 @@
     {
       "id": "c73a1f84e503",
       "name": "Controllo anomalie margini e incassi",
-      "prompt": "Controlla i movimenti e le fatture degli ultimi sette giorni per individuare anomalie: righe con margine lordo negativo o sotto soglia, sconti fuori politica, aumenti improvvisi dei costi fornitore, concentrazione eccessiva di crediti scaduti o promesse di pagamento non rispettate. Segnala solo i casi concreti con numero documento, importo e scostamento; se non emergono anomalie o mancano dati aggiornati, scrivilo in due righe.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalle policy di margine e credito nella Conoscenza viva del Brain per controllare i movimenti e le fatture degli ultimi sette giorni: individua righe con margine lordo negativo o sotto soglia, sconti fuori politica, aumenti improvvisi dei costi fornitore, concentrazione eccessiva di crediti scaduti o promesse di pagamento non rispettate. Annota in silenzio eventuali problemi di processo ricorrenti in controllo/miglioramenti-osservati.md. Segnala solo i casi concreti con numero documento, importo e scostamento; se non emergono anomalie o mancano dati aggiornati, scrivilo in due righe.",
       "skills": [
         "analisi-esportazioni-erp",
         "margini-e-budget",
@@ -141,5 +141,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-12-01T09:00:00.000000+01:00"
+  "updated_at": "2026-12-02T09:00:00.000000+01:00"
 }

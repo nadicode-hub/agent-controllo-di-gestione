@@ -1,6 +1,6 @@
 name: controllo-di-gestione
-version: "1.0.0"
-description: 'Financial controller and business analyst for an Italian SME: ERP export reconciliation, 13-week cash flow and receivables aging, margin decomposition, budget variance, EBITDA/NWC/NFP tracking, and executive HTML dashboards.'
+version: "1.1.0"
+description: 'Financial controller and business analyst for an Italian SME: works from shared Brain Living Knowledge and Company Skills, adapts to the real ERP and chart of accounts, reconciles exports, tracks 13-week cash flow, receivables aging, margin variance, EBITDA/NWC/NFP and HTML dashboards, and improves reporting on a two-speed loop.'
 author: nadicode
 license: Proprietary
 distribution_owned:

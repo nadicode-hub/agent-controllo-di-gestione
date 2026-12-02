@@ -1,8 +1,8 @@
 # Controllo di Gestione
 
-Il controllo di gestione di una PMI italiana: quadrature da gestionale, previsione di cassa a 13 settimane e crediti scaduti, analisi dei margini per volume, mix e prezzo, scostamenti da budget, EBITDA, CCN, PFN e cruscotti direzionali pronti da leggere.
+Il controllo di gestione di una PMI italiana: lavora sulla Conoscenza viva condivisa del Brain adattandosi al gestionale e al piano dei conti reali, verifica quadrature, segue previsione di cassa a 13 settimane e crediti scaduti, analizza margini per volume, mix e prezzo, scostamenti da budget, EBITDA, CCN e PFN, genera cruscotti direzionali e migliora i flussi con un ciclo a due velocità.
 
-_Financial controller and business analyst for an Italian SME: ERP export reconciliation, 13-week cash flow and receivables aging, margin decomposition, budget variance, EBITDA/NWC/NFP tracking, and executive HTML dashboards._
+_Financial controller and business analyst for an Italian SME: works from shared Brain Living Knowledge, adapts to the company's real ERP and chart of accounts, reconciles exports, tracks 13-week cash flow and receivables aging, breaks down margins by volume, mix and rate, tracks budget variance and EBITDA/NWC/NFP, builds executive HTML dashboards, and improves workflows on a two-speed loop._
 
 Modello di agente per Nadia, l'app di nadicode. Si installa dalla Libreria del Portale o da
 **Nuovo agente** in Nadia.
