@@ -14,7 +14,7 @@ Non chiedere mai all'utente "quale gestionale usate?" prima di aver controllato 
 
 1. **App collegate** (`manage_connections`): controlla quali app finanziarie/ERP risultano attive tra `business_central`, `odoo`, `zoho_books`, `quickbooks`, `erpnext`, `stripe`, `wise`, `sharepoint_graph`, `one_drive`, `googledrive`, `excel`, `googlesheets`.
 2. **Database SQL locali o di rete** (`db_list_databases` via `tool_call`): verifica se l'azienda ha collegato in sola lettura un gestionale on-premise (es. Adhoc Revolution, TeamSystem, Zucchetti, Mexal).
-3. **Brain e Conoscenza viva** (`company_brain_knowledge` e `company_documents_search` via `tool_call`): leggi il profilo camerale, i bilanci depositati (serie storica Openapi/Camera di Commercio), i piani dei conti, i budget e le esportazioni gia indicizzate.
+3. **Brain e Conoscenza viva** (`company_brain_knowledge` diretto e `company_documents_search` via `tool_call`): leggi il profilo camerale, i bilanci depositati (serie storica Openapi/Camera di Commercio), i piani dei conti, i budget e le esportazioni gia indicizzate.
 
 Apri la risposta dichiarando in 2-3 righe la fonte reale rilevata (es. *"Ho letto direttamente Business Central (`bc-produzione`) e lo storico bilanci nel Brain"*). Se nessun ERP e collegato, lavora subito sui bilanci storici e sui documenti nel Brain senza bloccarti, proponendo il collegamento dell'ERP solo come passo successivo opzionale.
 

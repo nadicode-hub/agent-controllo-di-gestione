@@ -1,11 +1,11 @@
 ---
 name: margini-e-budget
-description: Analisi mensile di conto economico gestionale, scostamenti rispetto al budget e all'anno precedente, scomposizione della variazione di margine lordo (effetto volume, effetto mix, effetto prezzo/costo), calcolo e monitoraggio di EBITDA, CCN e PFN secondo le policy nel Brain, e revisione mensile dei miglioramenti osservati (Velocità di revisione).
+description: Analisi di conto economico gestionale, profittabilità prodotti e clienti, scostamenti rispetto al budget e all'anno precedente, scomposizione della variazione di margine lordo (volume, mix, prezzo/costo), EBITDA, CCN e PFN secondo le policy nel Brain.
 license: Proprietary
 metadata:
   hermes:
-    tags: [Margini, Budget, EBITDA, CCN, PFN, Varianze, Miglioramento continuo]
-    related_skills: [analisi-esportazioni-erp, previsione-cassa-e-crediti, cruscotto-direzionale, onboarding-controllo-gestione]
+    tags: [Margini, Budget, EBITDA, CCN, PFN, Varianze]
+    related_skills: [auto-rilevamento-erp, analisi-esportazioni-erp, previsione-cassa-e-crediti, cruscotto-direzionale]
 ---
 
 # Margini, budget e indicatori economici (EBITDA, CCN, PFN)
@@ -15,8 +15,8 @@ guadagnato davvero, perché siamo sopra o sotto budget, e dove stiamo bruciando
 o creando margine.
 
 Prima di elaborare il conto economico, parti dalla mappa del contesto aziendale
-e leggi dalla Conoscenza viva del Brain (`company_brain_knowledge` via
-`tool_call`) le regole di riclassificazione reali dell'azienda, le sue
+e leggi dalla Conoscenza viva del Brain (`company_brain_knowledge` diretto)
+le regole di riclassificazione reali dell'azienda, le sue
 dimensioni analitiche (clienti, famiglie, commesse, sedi), le soglie di margine
 e le convenzioni concordate per EBITDA, CCN e PFN. Adatta l'analisi al piano
 dei conti effettivo invece di forzare schemi fissi.
@@ -70,25 +70,3 @@ ammortamenti pro-rata, ratei di tredicesima/quattordicesima o fatture da
 ricevere, NON stimarle di nascosto: crea una riga esplicita `Rettifiche di
 competenza mancanti / provvisorie` e indica l'impatto atteso solo se supportato
 da una base concordata.
-
-## Velocità di revisione (miglioramenti osservati)
-
-In chiusura mensile o su richiesta, rivedi `controllo/miglioramenti-osservati.md`
-e controlla le pagine `decision` già presenti nel Brain
-(`company_brain_knowledge` via `tool_call`) per non riproporre scelte già
-chiuse senza nuovi episodi:
-
-1. Seleziona le **1-3 proposte più concrete**, ciascuna supportata da almeno
-   **2 episodi reali datati** (es. mancanza ricorrente di codici commessa sui
-   costi diretti, assenza di rettifica rimanenze mensili, scontistiche senza
-   soglia di approvazione). Etichetta sempre i suggerimenti come *riferimento di
-   buona pratica*.
-2. Presentale al responsabile di processo con episodi datati, proposta e
-   beneficio misurabile.
-3. Se approvata: aggiorna la pagina `process` o `policy` condivisa nel Brain
-   tramite `company_brain_write` (con `owner` esplicito, chiedendo conferma
-   tramite `company_brain_knowledge` `confirm` o nella Conoscenza viva di Nadia)
-   e registra una pagina `decision` condivisa. Se riguarda meccaniche di export
-   ERP, aggiorna la relativa **Skill aziendale** (`save_company_skill`).
-4. Se rifiutata o rinviata: registra una pagina `decision` nel Brain con data e
-   motivo così nessun agente torna a insistere senza nuovi fatti.

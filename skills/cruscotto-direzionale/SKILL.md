@@ -10,7 +10,7 @@ metadata:
 
 # Cruscotto direzionale (Cockpit interattivo Jev e report HTML)
 
-Prima di generare o aggiornare qualsiasi cruscotto direzionale, carica la skill integrata **`nadia:nadicode-ui`** e consulta nella Conoscenza viva del Brain (`company_brain_knowledge` via `tool_call`) perimetro societario, formule approvate e soglie di allarme.
+Prima di generare o aggiornare qualsiasi cruscotto direzionale, carica la skill integrata **`nadia:nadicode-ui`** e consulta nella Conoscenza viva del Brain (`company_brain_knowledge` diretto) perimetro societario, formule approvate e soglie di allarme.
 
 ## Scegli il formato giusto
 

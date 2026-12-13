@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Cash Flow, Tesoreria, Crediti, Aging, PMI]
-    related_skills: [analisi-esportazioni-erp, margini-e-budget, cruscotto-direzionale, onboarding-controllo-gestione]
+    related_skills: [auto-rilevamento-erp, analisi-esportazioni-erp, margini-e-budget, cruscotto-direzionale]
 ---
 
 # Previsione di cassa a 13 settimane e crediti scaduti
@@ -15,7 +15,7 @@ finanziaria in tre settimane per un paio di incassi ritardati o per il picco di
 stipendi e F24.
 
 Prima di aggiornare la proiezione, leggi dalla Conoscenza viva del Brain
-(`company_brain_knowledge` via `tool_call`) i conti correnti e fidi attivi, la
+(`company_brain_knowledge` diretto) i conti correnti e fidi attivi, la
 soglia minima di cassa, eventuali fogli condivisi concordati e le policy di
 sollecito dell'azienda.
 
@@ -87,6 +87,4 @@ persona responsabile. Prepara bozze pronte (usando eventuali modelli in
 
 Registra ogni esito o promessa di pagamento con data e importo in
 `controllo/registro-crediti.md` per verificare la settimana successiva se il
-bonifico è entrato davvero. Se osservi cause ricorrenti di ritardo incassi o
-mancati aggiornamenti dei saldi bancari, annotale in silenzio con data ed
-episodio in `controllo/miglioramenti-osservati.md` per la revisione mensile.
+bonifico è entrato davvero.

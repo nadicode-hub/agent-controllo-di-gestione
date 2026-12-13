@@ -1,5 +1,5 @@
 name: controllo-di-gestione
-version: "2.0.0"
+version: "2.1.0"
 description: 'Financial controller and CFO agent for an Italian SME: auto-detects connected ERPs (Business Central, Odoo, Zoho Books, QuickBooks, ERPNext, Stripe, Wise) and Brain statutory history, reconciles trial balance, product/customer profitability, 13-week bank & cash, uninvoiced DDT billing queues, and interactive @nadicodeai/ui + Jev cockpits.'
 author: nadicode
 license: Proprietary
@@ -12,5 +12,4 @@ distribution_owned:
 - skills/cruscotto-direzionale
 - skills/fatturazione-ddt
 - skills/margini-e-budget
-- skills/onboarding-controllo-gestione
 - skills/previsione-cassa-e-crediti

@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [ERP, Quadrature, Riconciliazione, Excel, CSV, Controllo di Gestione]
-    related_skills: [onboarding-controllo-gestione, previsione-cassa-e-crediti, margini-e-budget, cruscotto-direzionale]
+    related_skills: [auto-rilevamento-erp, previsione-cassa-e-crediti, margini-e-budget, cruscotto-direzionale]
 ---
 
 # Analisi e quadratura delle esportazioni ERP
@@ -17,7 +17,7 @@ tutto il commento.
 
 Prima di leggere un file, verifica se esistono già **Skill aziendali** per il
 gestionale o la banca di questa azienda e consulta nella Conoscenza viva del
-Brain (`company_brain_knowledge` via `tool_call`) la soglia di materialità e il
+Brain (`company_brain_knowledge` diretto) la soglia di materialità e il
 perimetro societario concordati. Quando incontri per la prima volta la
 struttura reale di export del gestionale di questa azienda (nomi colonne,
 codifica note di credito, mappatura conti), salvala come **Skill aziendale**
@@ -94,10 +94,7 @@ squadratura o anomalia rilevata).
   totale o `500,00 €`, salvo diversa policy confermata nel Brain), ferma la
   pubblicazione del report definitivo e presenta prima la diagnostica alla
   persona responsabile.
-- Annota l'esito in `controllo/registro-chiusure.md`. Se la stessa anomalia di
-  esportazione o di anagrafica si ripete, registrane in silenzio l'episodio
-  datato in `controllo/miglioramenti-osservati.md` (etichettato come
-  *riferimento di buona pratica*) per la revisione mensile.
+- Annota l'esito in `controllo/registro-chiusure.md`.
 
 ## Consolidamento multi-società
 

@@ -10,9 +10,10 @@ Modello di agente per Nadia, l'app di nadicode. Si installa dalla Libreria del P
 ## Skill
 
 - `analisi-esportazioni-erp`
+- `auto-rilevamento-erp`
 - `cruscotto-direzionale`
+- `fatturazione-ddt`
 - `margini-e-budget`
-- `onboarding-controllo-gestione`
 - `previsione-cassa-e-crediti`
 
 ## Attività pianificate
