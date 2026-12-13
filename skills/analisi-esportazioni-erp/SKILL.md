@@ -1,108 +1,68 @@
 ---
 name: analisi-esportazioni-erp
-description: Verifica e riconciliazione di esportazioni del gestionale e della banca (CSV, Excel, ERP collegati) prima di ogni analisi economica o finanziaria. Adatta la lettura al gestionale reale dell'azienda tramite Skill aziendali e controlla quadrature testata-righe, duplicati su partita IVA o codice cliente, saldi bancari iniziali contro movimenti e fasce di scaduto usando scripts/controlla_quadrature.py.
+description: "Verifica, quadrature multi-perimetro e riconciliazione di dati ERP, database SQL, banca e file CSV/Excel prima di ogni analisi CFO, con controllo deterministico tramite scripts/controlla_quadrature.py (fatture, banca, aging vs contabilità generale, bilancio dare/avere, duplicati P.IVA)."
 license: Proprietary
 metadata:
   hermes:
-    tags: [ERP, Quadrature, Riconciliazione, Excel, CSV, Controllo di Gestione]
-    related_skills: [auto-rilevamento-erp, previsione-cassa-e-crediti, margini-e-budget, cruscotto-direzionale]
+    tags: [ERP, Quadrature, Riconciliazione, Bilancio, Excel, CSV, Controllo di Gestione]
+    related_skills: [auto-rilevamento-erp, riferimento-cfo-italia, margini-e-budget, previsione-cassa-e-crediti, cruscotto-direzionale]
 ---
 
-# Analisi e quadratura delle esportazioni ERP
+# Analisi, quadrature e ponti multi-perimetro
 
-Nessun numero entra in un report direzionale se prima non supera le quadrature.
-Un errore di esportazione (doppio conteggio su join, separatore decimale
-errato, note di credito con segno sbagliato, righe filtrate a metà mese) falsa
-tutto il commento.
+Nessun numero entra in un report direzionale o in un cruscotto se prima non supera le quadrature. Un errore di lettura (doppio conteggio su join, separatore decimale invertito, note di credito con segno sbagliato, riga `Total` sommata al dettaglio, file troncato) distorce l'intera analisi.
 
-Prima di leggere un file, verifica se esistono già **Skill aziendali** per il
-gestionale o la banca di questa azienda e consulta nella Conoscenza viva del
-Brain (`company_brain_knowledge` diretto) la soglia di materialità e il
-perimetro societario concordati. Quando incontri per la prima volta la
-struttura reale di export del gestionale di questa azienda (nomi colonne,
-codifica note di credito, mappatura conti), salvala come **Skill aziendale**
-con `save_company_skill` (via `tool_call`) così resta valida per tutti gli
-agenti.
+Prima di leggere un'esportazione, verifica se esistono già **Skill aziendali** per il gestionale o la banca di questa azienda e consulta nella Conoscenza viva del Brain (`company_brain_knowledge` diretto) la mappatura conti, la soglia di materialità e il perimetro societario concordati. Quando scopri la struttura reale di un'esportazione aziendale (nomi colonne, codifica note di credito, chiavi di raccordo), salvala come **Skill aziendale** (`save_company_skill` via `tool_call`).
 
-## Regole di lettura per i file italiani
+## Legge dei ponti multi-perimetro
 
-1. **Formati numerici e date**:
-   - verifica subito se i file CSV/Excel usano separatore `;` o `,`, decimale
-     `,` (`1.234,56`) o `.` (`1234.56`), e date `DD/MM/YYYY` o `YYYY-MM-DD`;
-   - verifica il segno delle note di credito (spesso esportate con importo
-     positivo e colonna tipo documento `NC` o `TD04`: vanno sottratte, mai
-     sommate).
-2. **Perimetro temporale e fiscale**:
-   - distingui sempre tra **data documento**, **data registrazione** e
-     **competenza economica**;
-   - verifica se gli importi sono imponibili (al netto IVA, per conto economico
-     e margini) oppure lordi IVA (per cassa e scadenzario crediti/debiti).
-3. **Duplicati e chiavi sporche**:
-   - controlla duplicati di `numero_documento + anno + controparte` e spazi o
-     prefissi `IT` incoerenti sulle partite IVA prima di fare qualsiasi join.
+Contabilità generale (bilancio di verifica), registri IVA/vendite, contabilità analitica (commesse/prodotti), estratto conto bancario e piani approvati rispondono a domande diverse e legittime. Quando due cifre differiscono:
+1. **Non forzare mai una fonte sull'altra di nascosto** e non inserire tappi o arrotondamenti silenziosi;
+2. **Costruisci il ponte di riconciliazione al centesimo** spiegando ogni scostamento (es. conti inclusi in un perimetro ed esclusi nell'altro, contributi in conto capitale senza analitica, righe analitiche senza commessa, fatture da emettere/ricevere, note di credito, ritenute a garanzia, Ri.Ba. sbf, split payment PA);
+3. **Distingui sempre:** dato mancante, dato non disponibile per permessi, voce esclusa per policy, attività nulla e zero misurato.
 
-## Verifica deterministica con lo script di controllo
+## Controlli obbligatori su dati italiani
 
-Quando hai file CSV esportati dal gestionale o dalla banca, esegui lo script
-incluso nella skill (`scripts/controlla_quadrature.py`) per avere una verifica
-ripetibile e tracciabile senza errori di calcolo a mente.
+1. **Formati e segni:** rileva separatore (`;`, `,`, tab), formato decimale italiano vs anglosassone, date (`DD/MM/YYYY` vs `YYYY-MM-DD`) e verifica su campioni reali il segno delle note di credito (`TD04` / `NC`). Una cella importo vuota è un'anomalia da segnalare, mai uno zero silenzioso.
+2. **Perimetro temporale e fiscale:** separa sempre **data documento**, **data registrazione**, **competenza economica** e **data incasso/pagamento**; distingui imponibile netto IVA (Conto Economico e margini) da lordo IVA (cassa e scadenzari).
+3. **Nuovi conti e giroconti rilevanti:** nei controlli periodici non limitarti a cercare codici conto mai visti. Monitora anche **giroconti e riclassifiche di importo rilevante tra classi diverse** (anche quando i due conti hanno descrizioni identiche), conti prima dormienti che si movimentano e conti mappati che non confluiscono in nessuna riga del prospetto finale.
+4. **Isolamento dei domini:** se una nuova voce di stato patrimoniale richiede conferma del responsabile, sospendi solo il prospetto impattato e continua ad aggiornare vendite, margini e cassa già quadrati con la loro data effettiva.
+5. **Acquisti vs CAPEX vs Personale:** separa sempre acquisti a conto economico, investimenti capitalizzati (CAPEX) e costo del personale (escluso dagli elenchi acquisti fornitori e protetto da riservatezza).
 
-Modalità disponibili:
+## Verifica deterministica con `scripts/controlla_quadrature.py`
 
-- **Quadratura testata fatture contro righe**:
+Usa lo script incluso (`scripts/controlla_quadrature.py`, solo libreria standard Python, aritmetica esatta `Decimal`) su esportazioni CSV prima di commentarle:
+
+- **Testate vs righe fattura** (controlla sia tolleranza per documento sia deriva complessiva aggregata, rifiuta file vuoti e importi vuoti):
   ```bash
   python3 scripts/controlla_quadrature.py fatture \
     --testate testate.csv --righe righe.csv \
     --col-id numero_fattura --col-totale-testata imponibile \
-    --col-totale-riga importo_riga --tolleranza 0.02
+    --col-totale-riga importo_riga --tolleranza 0.02 --tolleranza-totale 0.05
   ```
-- **Quadratura estratto conto (saldo iniziale + movimenti = saldo finale)**:
+- **Bilancio di verifica Dare = Avere e totali lordi**:
+  ```bash
+  python3 scripts/controlla_quadrature.py bilancio \
+    --bilancio bilancino.csv --col-conto codice_conto \
+    --col-dare dare --col-avere avere --tolleranza 0.01
+  ```
+- **Estratto conto bancario (`saldo iniziale + movimenti = saldo finale`)**:
   ```bash
   python3 scripts/controlla_quadrature.py banca \
     --movimenti banca.csv --col-importo importo \
     --saldo-iniziale 125000.00 --saldo-finale 142380.45
   ```
-- **Controllo scadenzario crediti e fasce aging**:
+- **Aging crediti/debiti con quadratura opzionale al saldo contabile di bilancio**:
   ```bash
   python3 scripts/controlla_quadrature.py aging \
     --scadenzario crediti.csv --col-scadenza data_scadenza \
-    --col-residuo residuo --data-riferimento 2026-12-01
+    --col-residuo residuo --data-riferimento 2026-12-01 \
+    --saldo-contabile 290824.19
   ```
-- **Controllo duplicati su Partita IVA / anagrafica**:
+- **Duplicati Partita IVA prima di qualsiasi join**:
   ```bash
   python3 scripts/controlla_quadrature.py duplicati-piva \
     --anagrafica clienti.csv --col-piva partita_iva --col-nome ragione_sociale
   ```
 
-Lo script accetta numeri sia in formato italiano (`1.250,50`) sia anglosassone
-(`1250.50`), rileva automaticamente il delimitatore CSV (`;`, `,`, tab) e
-restituisce JSON leggibile oltre al codice di uscita (`0` = quadrato, `2` =
-squadratura o anomalia rilevata).
-
-## Cosa fare in caso di squadratura
-
-- **Mai forzare o nascondere la differenza.** Riporta l'importo esatto della
-  squadratura, il numero di documenti coinvolti e i primi cinque casi con
-  identificativo.
-- Classifica la causa probabile:
-  - arrotondamento IVA/centesimi (sotto soglia concordata);
-  - note di credito con segno invertito;
-  - fatture di acconto, omaggi, spese di trasporto o bolli presenti solo in
-    testata;
-  - duplicazione su anagrafica o esportazione parziale.
-- Se la squadratura supera la soglia di materialità (per default `0,5%` del
-  totale o `500,00 €`, salvo diversa policy confermata nel Brain), ferma la
-  pubblicazione del report definitivo e presenta prima la diagnostica alla
-  persona responsabile.
-- Annota l'esito in `controllo/registro-chiusure.md`.
-
-## Consolidamento multi-società
-
-Se il perimetro nel Brain comprende più società del gruppo:
-
-1. verifica che tutte le società coprano esattamente le stesse date;
-2. identifica le controparti infragruppo per Partita IVA e separa ricavi,
-   costi, crediti e debiti infragruppo prima di sommare;
-3. segnala qualsiasi sbilancio infragruppo (es. fattura emessa dalla società A
-   e non ancora registrata dalla società B) in una riga dedicata `Sbilancio
-   infragruppo da riconciliare`.
+Lo script esce con `0` solo se il file è popolato e tutte le verifiche sono quadrate, `2` se rileva squadrature, importi mancanti o anomalie, `1` su errore di lettura o colonne mancanti.

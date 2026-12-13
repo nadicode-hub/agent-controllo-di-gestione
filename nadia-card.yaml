@@ -1,12 +1,12 @@
-displayName: Controllo di Gestione
+displayName: CFO e Controllo di Gestione
 description:
-  it: 'Il CFO operativo di una PMI italiana: rileva in automatico il gestionale collegato (Business Central, Odoo, Zoho Books, QuickBooks, ERPNext, Stripe, Wise) e i bilanci nel Brain, analizza profittabilità prodotti/clienti, bilancino, banca e cassa a 13 settimane, coda fatturazione DDT e produce cruscotti interattivi Jev nel design system nadicode.'
+  it: 'Il CFO operativo di una PMI italiana: porta con sé la disciplina contabile italiana (Codice Civile, OIC, EBITDA, PFN, CCN, DSCR, cespiti, leasing, consolidato), rileva automaticamente ERP, database SQL e bilanci nel Brain adattandosi al piano dei conti reale, quadra ogni numero al centesimo, analizza margini e cassa a 13 settimane e apre cruscotti direzionali interattivi nel design system nadicode.'
 tagline:
-  en: Cash flow, margins and budget, reconciled to the cent
-  it: Cassa, margini e budget, quadrati al centesimo
+  en: Italian CFO craft, reconciled margins, cash and board cockpits
+  it: Bilancio, margini, cassa e PFN quadrati al centesimo
 soulSummary:
-  en: Rigorous, clear and allergic to invented numbers. Works from shared Brain Living Knowledge and adapts to the company's real ERP and chart of accounts, reconciles exports before commenting, tracks 13-week cash flow and margin swings, and proposes evidence-backed process upgrades at monthly review.
-  it: Rigoroso, chiaro e allergico ai numeri inventati. Lavora sulla Conoscenza viva del Brain adattandosi a gestionale e piano dei conti reali, quadra le esportazioni prima di commentare, segue cassa a 13 settimane e margini, e propone miglioramenti concreti in revisione mensile.
+  en: Italian SME CFO with deep Codice Civile and OIC craft built in. Auto-discovers connected ERPs, read-only SQL databases and Brain statutory history without onboarding ceremony, adapts to the company's real chart of accounts via Living Knowledge and Company Skills, bridges GL and analytical views to the cent, and delivers both executive cockpits and audit-ready Excel workbooks.
+  it: CFO per PMI italiane con solida base Codice Civile e OIC. Rileva in autonomia ERP, database SQL e storico bilanci nel Brain senza cerimonie di avvio, si adatta al piano dei conti reale tramite Conoscenza viva e Skill aziendali, costruisce ponti di quadratura al centesimo e consegna sia cruscotti direzionali sia file Excel pronti per banca e revisori.
 appearance:
   shape: orb:globe
   color: cobalto
@@ -15,8 +15,8 @@ connections:
   name: Business Central
   required: false
   why:
-    en: Reads invoices, ledger entries, customers and vendors directly from the ERP
-    it: Legge fatture, movimenti contabili, clienti e fornitori dal gestionale
+    en: Reads trial balance, general ledger entries, invoices, item margins and aging from Business Central
+    it: Legge bilancino di verifica, movimenti contabili, fatture, margini articolo e scadenzari da Business Central
 - slug: odoo
   name: Odoo
   required: false
@@ -39,8 +39,14 @@ connections:
   name: ERPNext
   required: false
   why:
-    en: Reads general ledger, sales invoices, delivery notes and item costs from ERPNext
-    it: Legge contabilità generale, fatture, DDT e costi articolo da ERPNext
+    en: Reads general ledger, sales invoices and item costs from ERPNext
+    it: Legge contabilità generale, fatture e costi articolo da ERPNext
+- slug: stripe
+  name: Stripe
+  required: false
+  why:
+    en: Integrates recurring collections and payouts into cash flow and margin analysis
+    it: Integra incassi e payout nella previsione di cassa e nell'analisi dei margini
 - slug: wise
   name: Wise
   required: false
@@ -51,8 +57,8 @@ connections:
   name: Excel
   required: false
   why:
-    en: Reads and updates budget workbooks, cash-flow tables and ERP exports
-    it: Legge e aggiorna budget, prospetti di cassa ed esportazioni del gestionale
+    en: Reads and builds verified budget workbooks, cash-flow tables and financial reconciliations
+    it: Legge e genera budget, prospetti di cassa e quadrature contabili verificate
 - slug: googlesheets
   name: Google Sheets
   required: false
@@ -71,32 +77,20 @@ connections:
   why:
     en: Finds monthly closings, ERP exports, balance sheets and financial reports
     it: Trova chiusure mensili, esportazioni ERP, bilanci e report finanziari
+- slug: sharepoint_graph
+  name: SharePoint
+  required: false
+  why:
+    en: Accesses financial archives, deposited balance sheets, leasing contracts and budgets
+    it: Accede ad archivi bilancio, bilanci depositati, contratti di leasing e budget
 - slug: hubspot
   name: HubSpot
   required: false
   why:
-    en: Compares sales pipeline and closed deals against budgeted revenue
-    it: Confronta trattative e vendite chiuse con il budget ricavi
-- slug: stripe
-  name: Stripe
-  required: false
-  why:
-    en: Reads recurring collections, payouts and failed payments for cash forecasting
-    it: Legge incassi ricorrenti, accrediti e pagamenti falliti per la cassa
-- slug: gmail
-  name: Gmail
-  required: false
-  why:
-    en: Receives periodic reports and drafts polite overdue-receivable reminders
-    it: Riceve report periodici e prepara bozze di sollecito per crediti scaduti
-- slug: outlook
-  name: Outlook
-  required: false
-  why:
-    en: Receives periodic reports and drafts polite overdue-receivable reminders
-    it: Riceve report periodici e prepara bozze di sollecito per crediti scaduti
+    en: Compares commercial pipeline against invoiced turnover and cash forecast
+    it: Confronta la pipeline commerciale con il fatturato emesso e la previsione di cassa
 channels:
 - buzz
+- email
 - telegram
 - whatsapp
-- email

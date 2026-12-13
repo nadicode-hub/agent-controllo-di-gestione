@@ -1,6 +1,7 @@
 plugins:
   enabled:
   - nadia
+  - databases
   - istat
   - fatture-elettroniche
   - public-holidays

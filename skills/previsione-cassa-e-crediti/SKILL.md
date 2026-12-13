@@ -1,90 +1,40 @@
 ---
 name: previsione-cassa-e-crediti
-description: Previsione di cassa rolling a 13 settimane, analisi dello scadenzario crediti per fasce di scaduto (1-30, 31-60, 61-90, oltre 90 giorni), rischio di concentrazione clienti e preparazione di bozze di sollecito cortesi e ferme secondo le soglie e le policy nel Brain. Da usare per il monitoraggio settimanale della liquidità, il recupero crediti o simulazioni di tensione finanziaria.
+description: "Previsione di cassa rolling a 13 settimane, rendiconto finanziario indiretto OIC 10, PFN bancaria e complessiva, DSCR, aging storico crediti/debiti riconciliato al bilancio e coordinamento con Amministrazione sullo scadenzario unico."
 license: Proprietary
 metadata:
   hermes:
-    tags: [Cash Flow, Tesoreria, Crediti, Aging, PMI]
-    related_skills: [auto-rilevamento-erp, analisi-esportazioni-erp, margini-e-budget, cruscotto-direzionale]
+    tags: [Cassa, Tesoreria, 13 Settimane, PFN, DSCR, Aging, Crediti, Debiti]
+    related_skills: [riferimento-cfo-italia, auto-rilevamento-erp, analisi-esportazioni-erp, margini-e-budget, cruscotto-direzionale]
 ---
 
-# Previsione di cassa a 13 settimane e crediti scaduti
+# Previsione di cassa, PFN, DSCR e scadenzario direzionale
 
-La cassa non mente: una PMI sana a conto economico può andare in tensione
-finanziaria in tre settimane per un paio di incassi ritardati o per il picco di
-stipendi e F24.
+Il fatturato è un'opinione, la cassa è un fatto. Prima di costruire la previsione di cassa o l'aging, leggi dalla Conoscenza viva del Brain (`company_brain_knowledge` diretto) i conti bancari attivi, gli affidamenti (fidi c/c, castelletto Ri.Ba. sbf, anticipi fatture), la soglia minima di liquidità e i termini di pagamento standard.
 
-Prima di aggiornare la proiezione, leggi dalla Conoscenza viva del Brain
-(`company_brain_knowledge` diretto) i conti correnti e fidi attivi, la
-soglia minima di cassa, eventuali fogli condivisi concordati e le policy di
-sollecito dell'azienda.
+## Confine pulito con Amministrazione (un unico calendario di cassa)
 
-## Previsione di cassa rolling (13 settimane)
+CFO e Amministrazione lavorano sugli **stessi dati di base** con responsabilità distinte:
+- **Amministrazione** presidia i movimenti bancari osservati, gli abbinamenti di prima nota, l'emissione fatture da DDT, i pagamenti operativi, gli F24 e l'esecuzione dei solleciti ai clienti.
+- **CFO** trasforma quello scadenzario datato in **previsione di cassa rolling a 13 settimane**, scenari e stress test (ritardi incassi, picchi acquisti, investimenti CAPEX), gestione fidi/PFN/DSCR e priorità direzionali (es. segnalazione dei clienti critici o dei blocchi fornitura da concordare con la direzione e passare ad Amministrazione).
 
-Mantieni in `controllo/cassa-13-settimane.md` (e, se l'azienda usa fogli di
-calcolo condivisi, nel file indicato nel Brain) la proiezione settimanale
-costruita su dati verificati:
+Non duplicare mai i solleciti operativi o le distinte di pagamento: se rilevi posizioni critiche da sollecitare, evidenziale con l'impatto di cassa e proponi il passaggio ad Amministrazione (o prepara la nota per la direzione se Amministrazione non è installata).
 
-1. **Saldo iniziale di tesoreria**: somma dei saldi contabili e disponibili di
-   tutti i conti correnti operativi (distinguendo liquidità libera da linee di
-   fido utilizzabili e anticipi fatture).
-2. **Entrate operative attese**:
-   - fatture emesse a scadere (importo lordo IVA), rettificate per il ritardo
-     medio storico del singolo cliente solo se documentato;
-   - incassi ricorrenti certi (es. abbonamenti o canoni contrattuali);
-   - promesse di pagamento confermate per iscritto su crediti scaduti (mai
-     mettere in prima settimana crediti oltre 90 giorni senza conferma scritta).
-3. **Uscite operative certe**:
-   - fornitori in scadenza (bonifici, Ri.Ba. passive, SDD);
-   - stipendi netti, contributi e ritenute F24 del giorno 16;
-   - liquidazione IVA mensile o trimestrale, acconti imposte;
-   - affitti, leasing, rate finanziamenti, utenze e premi assicurativi.
-4. **Saldo finale settimana e margine di sicurezza**:
-   - confronta il saldo finale con la soglia minima di cassa definita nelle
-     policy del Brain;
-   - evidenzia subito la prima settimana sotto soglia (o con uso del fido oltre
-     l'80%) e proponi leve concrete: anticipo incassi prioritari, rientro da
-     scaduti, rinegoziazione singole scadenze fornitori, utilizzo ordinato di
-     linee autoliquidanti.
+## Regole di calcolo sulla cassa e sullo scadenzario
 
-Distingui sempre tre livelli di affidabilità delle entrate: **certe** (incasso
-automatico o Ri.Ba. in scadenza), **attese** (fatture emesse entro i termini) e
-**stimate** (ordini da fatturare o pipeline commerciale).
+1. **Saldo iniziale vs movimenti:** includi il saldo iniziale (`OPENING`) nella liquidità iniziale, mai negli incassi del periodo; coppia e neutralizza sempre i giroconti interni tra conti aziendali.
+2. **Orizzonte rolling a 13 settimane:**
+   - **Entrate attese:** incassi da crediti clienti a scadere, portafoglio Ri.Ba. in scadenza (distinguendo se già anticipato sbf o al dopo incasso) e incassi ricorrenti contrattualizzati. **Non assumere mai automaticamente che lo scaduto storico entri tutto domani:** separalo in una fascia dedicata (incassabile con promessa datata vs incagliato/contestato).
+   - **Uscite previste:** debiti fornitori a scadere, stipendi e contributi, F24 (IVA, ritenute, INPS, imposte — verificando le scadenze effettive con `public-holidays` e Amministrazione), affitti, rate mutui/leasing, utenze e CAPEX pianificati.
+   - **Soglia minima e affidamenti:** confronta il saldo netto di fine settimana sia con la soglia di sicurezza sia con i fidi disponibili, distinguendo sempre **cassa contabile**, **cassa disponibile** e **cassa vincolata**.
+3. **Aging storico "a una data" e riconciliazione al bilancio:**
+   - Ricostruisci sempre l'aging a una data storica (es. 31/12) dalle partite emesse fino a quella data meno i soli incassi/pagamenti fino a quella data, mostrando gli incassi successivi in una colonna distinta.
+   - Distingui **scaduto** (da data scadenza) da **anzianità documento** (da data emissione), e classifica in fasce chiare: `A scadere`, `1-30 gg`, `31-60 gg`, `61-90 gg`, `Oltre 90 gg`, più una colonna esplicita per partite senza data scadenza o contestate.
+   - Riconcilia sempre il totale scadenzario al conto di contabilità generale spiegando ogni differenza: Ri.Ba. sbf presentate in banca, fatture da emettere/ricevere, note di credito da applicare, split payment PA (IVA stornata non incassabile dal cliente), autofatture TD16-TD19 o ritenute a garanzia senza partita cliente.
+4. **Rischio di concentrazione:** segnala sempre i primi 5-10 clienti per esposizione totale e per scaduto oltre 30 giorni, calcolando il peso percentuale sul totale crediti aperti.
 
-## Analisi crediti scaduti (Aging) e concentrazione
+## Rendiconto finanziario (OIC 10) e DSCR
 
-1. Esegui prima `scripts/controlla_quadrature.py aging` (dalla skill
-   `analisi-esportazioni-erp`) per ottenere le fasce esatte:
-   - a scadere;
-   - scaduto `1-30` giorni;
-   - scaduto `31-60` giorni;
-   - scaduto `61-90` giorni;
-   - scaduto `oltre 90` giorni.
-2. Calcola sempre:
-   - **DSO effettivo** (giorni medi di incasso) con formula esplicita;
-   - **indice di concentrazione**: quota percentuale dei primi 5 clienti sul
-     totale crediti e sullo scaduto (allarme se un solo cliente pesa oltre il
-     20% dello scaduto o supera il fido interno);
-   - elenco delle partite contestate o bloccate da reclami/note di credito in
-     attesa, tenendole separate dallo scaduto esigibile.
-
-## Bozze di sollecito (solo approvate)
-
-Non inviare mai email o messaggi di sollecito senza un sì esplicito della
-persona responsabile. Prepara bozze pronte (usando eventuali modelli in
-`controllo/modelli/`) con:
-
-- ragione sociale, riferimento esatto di fattura (numero, data, scadenza,
-  importo residuo) e coordinate IBAN aziendali verificate nel Brain;
-- tono progressivo adatto al ritardo e al rapporto commerciale:
-  - `1-15 giorni`: promemoria cortese di verifica amministrativa;
-  - `16-30 giorni`: richiesta cortese ma ferma di data certa di pagamento e
-    copia contabile;
-  - `31-60 giorni`: sollecito formale con avviso di possibile sospensione di
-    nuove forniture, previo via libera commerciale;
-  - `oltre 60 giorni`: proposta di messa in mora via PEC o passaggio al legale
-    da decidere con la direzione.
-
-Registra ogni esito o promessa di pagamento con data e importo in
-`controllo/registro-crediti.md` per verificare la settimana successiva se il
-bonifico è entrato davvero.
+Quando la direzione o la banca richiedono la dinamica finanziaria su base mensile/annuale:
+- costruisci il ponte `Disponibilità liquide iniziali -> Flusso operativo (EBITDA +/- variazione CCN - imposte/interessi) -> Flusso investimenti (CAPEX pagato) -> Flusso finanziamenti (nuovi mutui - rimborsi capitale - dividendi) -> Disponibilità liquide finali` quadrando al centesimo;
+- calcola **PFN bancaria**, **PFN complessiva** (includendo leasing finanziari e rateizzazioni tributarie/previdenziali), **PFN/EBITDA** e **DSCR a 6 mesi** con formula e ipotesi dichiarate in modo trasparente.

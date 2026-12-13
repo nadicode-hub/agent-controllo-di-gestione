@@ -1,9 +1,9 @@
 {
   "jobs": [
     {
-      "id": "a41c9e72b301",
-      "name": "Cassa e crediti scaduti della settimana",
-      "prompt": "Controlla i saldi bancari, lo scadenzario crediti scaduti (fasce 1-30, 31-60, 61-90, oltre 90 giorni) e la proiezione di cassa a 13 settimane dalle App ERP collegate e dal Brain. Verifica prima le quadrature, evidenzia eventuali settimane sotto soglia, i primi cinque clienti per esposizione scaduta e le bozze di sollecito da approvare. Se mancano saldi o scadenzari aggiornati, segnalalo chiaramente in apertura senza stimare numeri mancanti.",
+      "id": "9a1c3f4e2101",
+      "name": "Cassa a 13 settimane e scaduto critico",
+      "prompt": "Rileva in autonomia le fonti vive disponibili (ERP collegato, database aziendali, Brain e Conoscenza viva). Verifica saldi banca/cassa, previsione rolling a 13 settimane rispetto alla soglia minima approvata, crediti clienti scaduti critici e debiti fornitori imminenti. Confronta sempre lo scadenzario con i conti di contabilità generale segnalando eventuali scostamenti. Se cassa e scaduto sono pienamente dentro le soglie e senza nuove anomalie, chiudi in modo sintetico senza rumore; altrimenti mostra i 3 fatti chiave, le scadenze prioritarie e la proposta di azione verso Amministrazione o Direzione.",
       "skills": [
         "auto-rilevamento-erp",
         "previsione-cassa-e-crediti",
@@ -32,8 +32,8 @@
       "enabled": false,
       "state": "paused",
       "paused_at": null,
-      "paused_reason": "In pausa fino ad attivazione esplicita in Attività pianificate",
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "paused_reason": null,
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
       "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
@@ -48,12 +48,59 @@
       "workdir": null
     },
     {
-      "id": "b82f4d19c602",
-      "name": "Chiusura gestionale del mese",
-      "prompt": "Prepara il pacchetto di chiusura gestionale del mese appena concluso dalle App ERP collegate e dal Brain: verifica le quadrature, calcola ricavi, margine lordo, scomposizione variazione margine (volume/mix contro prezzo/costo), EBITDA, CCN e PFN rispetto al budget e allo stesso mese dell'anno precedente. Aggiorna il cruscotto direzionale o genera il report HTML nella cartella controllo/report/ riassumendo i tre scostamenti principali e le azioni proposte. Dichiara sempre quali voci sono provvisorie o mancanti.",
+      "id": "b42d8e7a5202",
+      "name": "Controllo piano dei conti e quadrature gestionali",
+      "prompt": "Rileva in autonomia ERP, database aziendali e Conoscenza viva. Controlla se sono comparsi nuovi conti di contabilità generale non ancora mappati, giroconti rilevanti tra voci patrimoniali o economiche (anche con descrizioni identiche), articoli venduti con costo diretto mancante o squadrature tra partitari e contabilità generale. Un'anomalia su una voce di stato patrimoniale non deve mai bloccare l'aggiornamento dei dati di vendita e cassa già quadrati. Se tutto è mappato e quadrato senza variazioni anomale, resta silenzioso (`[SILENT]`); se rilevi un nuovo conto o giroconto rilevante, proponi in italiano semplice la classificazione da confermare mostrando l'effetto sulle voci coinvolte.",
       "skills": [
         "auto-rilevamento-erp",
-        "analisi-esportazioni-erp",
+        "riferimento-cfo-italia",
+        "analisi-esportazioni-erp"
+      ],
+      "skill": "analisi-esportazioni-erp",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * 1-5",
+        "display": "0 7 * * 1-5"
+      },
+      "schedule_display": "0 7 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": false,
+      "state": "paused",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
+      "next_run_at": null,
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "e73f91b2c303",
+      "name": "Chiusura mensile CFO: margini, EBITDA, PFN e cruscotto",
+      "prompt": "Rileva in autonomia le fonti vive (ERP, database aziendali, Brain e Conoscenza viva). Elabora il quadro direzionale del mese chiuso: ricavi e margini per prodotto/cliente/commessa (scomponendo volume, mix e prezzo/costo), EBITDA, EBIT, CCN, PFN bancaria e complessiva, DSCR e scostamento rispetto a budget e anno precedente. Dichiara sempre quali rettifiche di competenza (rimanenze, ammortamenti, ratei, imposte) sono definitive e quali provvisorie. Aggiorna il cruscotto direzionale o il report mensile verificando la piena coerenza numerica con le quadrature.",
+      "skills": [
+        "auto-rilevamento-erp",
+        "riferimento-cfo-italia",
         "margini-e-budget",
         "cruscotto-direzionale"
       ],
@@ -80,57 +127,8 @@
       "enabled": false,
       "state": "paused",
       "paused_at": null,
-      "paused_reason": "In pausa fino ad attivazione esplicita in Attività pianificate",
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
-      "next_run_at": null,
-      "last_run_at": null,
-      "last_status": null,
-      "last_error": null,
-      "last_delivery_error": null,
-      "last_delivery_unverified": null,
-      "last_failure": null,
-      "failure_streak": 0,
-      "deliver": "local",
-      "origin": null,
-      "enabled_toolsets": null,
-      "workdir": null
-    },
-    {
-      "id": "c73a1f84e503",
-      "name": "Controllo anomalie margini e incassi",
-      "prompt": "Controlla i movimenti e le fatture degli ultimi sette giorni dalle App ERP collegate e dal Brain: individua righe con margine lordo negativo o sotto soglia, sconti fuori politica, aumenti improvvisi dei costi fornitore, concentrazione eccessiva di crediti scaduti o DDT emessi non ancora fatturati. Segnala solo i casi concreti con numero documento, importo e scostamento; se non emergono anomalie o mancano dati aggiornati, scrivilo in due righe.",
-      "skills": [
-        "auto-rilevamento-erp",
-        "analisi-esportazioni-erp",
-        "margini-e-budget",
-        "previsione-cassa-e-crediti",
-        "fatturazione-ddt"
-      ],
-      "skill": "margini-e-budget",
-      "model": null,
-      "provider": null,
-      "base_url": null,
-      "script": null,
-      "no_agent": false,
-      "monitor_script": null,
-      "monitor_url": null,
-      "monitor_state": null,
-      "context_from": null,
-      "schedule": {
-        "kind": "cron",
-        "expr": "0 9 * * 4",
-        "display": "0 9 * * 4"
-      },
-      "schedule_display": "0 9 * * 4",
-      "repeat": {
-        "times": null,
-        "completed": 0
-      },
-      "enabled": false,
-      "state": "paused",
-      "paused_at": null,
-      "paused_reason": "In pausa fino ad attivazione esplicita in Attività pianificate",
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "paused_reason": null,
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
       "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
@@ -145,5 +143,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-12-13T19:20:00.000000+01:00"
+  "updated_at": "2026-12-13T23:45:00+01:00"
 }

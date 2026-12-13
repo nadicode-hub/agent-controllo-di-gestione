@@ -1,6 +1,6 @@
 name: controllo-di-gestione
-version: "2.1.0"
-description: 'Financial controller and CFO agent for an Italian SME: auto-detects connected ERPs (Business Central, Odoo, Zoho Books, QuickBooks, ERPNext, Stripe, Wise) and Brain statutory history, reconciles trial balance, product/customer profitability, 13-week bank & cash, uninvoiced DDT billing queues, and interactive @nadicodeai/ui + Jev cockpits.'
+version: "3.0.0"
+description: 'Italian SME CFO and management controller: built-in Italian accounting (Codice Civile, OIC, PFN, DSCR, NWC, CAPEX, leasing, multi-entity consolidation), zero-ceremony ERP/SQL/Brain auto-discovery and self-adaptation, multi-scope reconciliation bridges, 13-week cash forecast, profitability analysis, and interactive nadicode-ui Jev cockpits.'
 author: nadicode
 license: Proprietary
 distribution_owned:
@@ -10,6 +10,6 @@ distribution_owned:
 - skills/analisi-esportazioni-erp
 - skills/auto-rilevamento-erp
 - skills/cruscotto-direzionale
-- skills/fatturazione-ddt
 - skills/margini-e-budget
 - skills/previsione-cassa-e-crediti
+- skills/riferimento-cfo-italia
