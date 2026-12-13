@@ -1,6 +1,6 @@
 displayName: Controllo di Gestione
 description:
-  it: 'Il controllo di gestione di una PMI italiana: lavora sulla Conoscenza viva condivisa del Brain adattandosi al gestionale e al piano dei conti reali, verifica quadrature, segue cassa a 13 settimane e crediti scaduti, analizza margini (volume, mix, prezzo), budget, EBITDA, CCN, PFN e produce cruscotti direzionali.'
+  it: 'Il CFO operativo di una PMI italiana: rileva in automatico il gestionale collegato (Business Central, Odoo, Zoho Books, QuickBooks, ERPNext, Stripe, Wise) e i bilanci nel Brain, analizza profittabilità prodotti/clienti, bilancino, banca e cassa a 13 settimane, coda fatturazione DDT e produce cruscotti interattivi Jev nel design system nadicode.'
 tagline:
   en: Cash flow, margins and budget, reconciled to the cent
   it: Cassa, margini e budget, quadrati al centesimo
@@ -23,6 +23,30 @@ connections:
   why:
     en: Reads accounting entries, orders, invoices and margins from Odoo
     it: Legge registrazioni contabili, ordini, fatture e margini da Odoo
+- slug: zoho_books
+  name: Zoho Books
+  required: false
+  why:
+    en: Reads invoices, expenses, bank accounts and aging from Zoho Books
+    it: Legge fatture, spese, conti bancari e scadenzari da Zoho Books
+- slug: quickbooks
+  name: QuickBooks
+  required: false
+  why:
+    en: Reads profit & loss, balance sheet, invoices and cash accounts from QuickBooks
+    it: Legge conto economico, stato patrimoniale, fatture e conti cassa da QuickBooks
+- slug: erpnext
+  name: ERPNext
+  required: false
+  why:
+    en: Reads general ledger, sales invoices, delivery notes and item costs from ERPNext
+    it: Legge contabilità generale, fatture, DDT e costi articolo da ERPNext
+- slug: wise
+  name: Wise
+  required: false
+  why:
+    en: Reads multi-currency balances and transfers for cash position and 13-week forecast
+    it: Legge saldi multivaluta e movimenti per situazione banca e previsione di cassa
 - slug: excel
   name: Excel
   required: false

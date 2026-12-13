@@ -1,6 +1,6 @@
 name: controllo-di-gestione
-version: "1.3.0"
-description: 'Financial controller and business analyst for an Italian SME: works from shared Brain Living Knowledge and Company Skills, adapts to the real ERP and chart of accounts, reconciles exports, tracks 13-week cash flow, receivables aging, margin variance, EBITDA/NWC/NFP and HTML dashboards, and improves reporting on a two-speed loop.'
+version: "2.0.0"
+description: 'Financial controller and CFO agent for an Italian SME: auto-detects connected ERPs (Business Central, Odoo, Zoho Books, QuickBooks, ERPNext, Stripe, Wise) and Brain statutory history, reconciles trial balance, product/customer profitability, 13-week bank & cash, uninvoiced DDT billing queues, and interactive @nadicodeai/ui + Jev cockpits.'
 author: nadicode
 license: Proprietary
 distribution_owned:
@@ -8,7 +8,9 @@ distribution_owned:
 - config.yaml
 - cron/jobs.json
 - skills/analisi-esportazioni-erp
+- skills/auto-rilevamento-erp
 - skills/cruscotto-direzionale
+- skills/fatturazione-ddt
 - skills/margini-e-budget
 - skills/onboarding-controllo-gestione
 - skills/previsione-cassa-e-crediti
