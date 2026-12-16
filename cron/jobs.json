@@ -50,11 +50,12 @@
     {
       "id": "b42d8e7a5202",
       "name": "Controllo piano dei conti e quadrature gestionali",
-      "prompt": "Rileva in autonomia ERP, database aziendali e Conoscenza viva. Controlla se sono comparsi nuovi conti di contabilità generale non ancora mappati, giroconti rilevanti tra voci patrimoniali o economiche (anche con descrizioni identiche), articoli venduti con costo diretto mancante o squadrature tra partitari e contabilità generale. Un'anomalia su una voce di stato patrimoniale non deve mai bloccare l'aggiornamento dei dati di vendita e cassa già quadrati. Se tutto è mappato e quadrato senza variazioni anomale, resta silenzioso (`[SILENT]`); se rilevi un nuovo conto o giroconto rilevante, proponi in italiano semplice la classificazione da confermare mostrando l'effetto sulle voci coinvolte.",
+      "prompt": "Rileva in autonomia ERP, database aziendali e Conoscenza viva. Se esiste un cruscotto direzionale locale con script di sincronizzazione ERP/SQL, eseguilo per aggiornare il database locale del cruscotto prima dei controlli. Controlla poi se sono comparsi nuovi conti di contabilità generale non ancora mappati, giroconti rilevanti tra voci patrimoniali o economiche (anche con descrizioni identiche), articoli venduti con costo diretto mancante o squadrature tra partitari e contabilità generale. Un'anomalia su una voce di stato patrimoniale non deve mai bloccare l'aggiornamento dei dati di vendita e cassa già quadrati. Se tutto è mappato e quadrato senza variazioni anomale, resta silenzioso (`[SILENT]`); se rilevi un nuovo conto o giroconto rilevante, proponi in italiano semplice la classificazione da confermare mostrando l'effetto sulle voci coinvolte.",
       "skills": [
         "auto-rilevamento-erp",
         "riferimento-cfo-italia",
-        "analisi-esportazioni-erp"
+        "analisi-esportazioni-erp",
+        "cruscotto-direzionale"
       ],
       "skill": "analisi-esportazioni-erp",
       "model": null,

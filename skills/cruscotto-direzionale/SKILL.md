@@ -24,7 +24,8 @@ Il cruscotto **non è mai un secondo motore di calcolo separato**: legge gli ste
 
 1. **Cockpit direzionale interattivo (preferito su desktop con ERP o database locale):**
    - Segui lo stack standard di `nadia:nadicode-ui`: **Vite + React (`@nadicodeai/ui`) + Hono + SQLite locale + `@json-render/core` (Jev)**.
-   - Esegui sempre il cockpit come processo autonomo sulla propria porta locale, mai dentro i servizi di Nadia.
+   - Esegui sempre il cockpit come processo autonomo sulla propria porta locale (e, quando richiesto per l'ufficio, raggiungibile sull'IP LAN aziendale), mai dentro i servizi di Nadia.
+   - **Aggiornamento automatico obbligatorio (mai snapshot statici):** ogni cockpit con database SQLite locale deve includere fin dalla prima consegna uno script deterministico di aggiornamento dall'ERP o dal database aziendale che ricarica il database locale (es. via endpoint `POST /api/reimport`), schedulato automaticamente nei giorni lavorativi (es. 07:00 e durante la giornata lavorativa), oltre a mostrare sempre nell'intestazione la data/ora dell'ultimo aggiornamento riuscito.
    - **Jev sicuro sulla privacy:** chiama il relay locale di Nadia (`${NADIA_RELAY_URL}/systemone` con token `relay/decisions-token` e modello `jev-latest`) inviando solo lo schema dei componenti disponibili e l'intento della vista; mantieni **tutti i numeri, le anagrafiche e le righe aziendali in `initialState` locale**, mai nel prompt verso il modello. Offri a Jev solo componenti realmente popolati da dati non vuoti; se Jev non è raggiungibile, usa il layout deterministico con gli stessi dati locali.
 2. **Report HTML/PDF autonomo e stampabile (`controllo/report/`):**
    - Per sintesi mensili, consigli di amministrazione o invii esterni, genera un report pulito stilato con `@nadicodeai/design-system` (tipografia Geist, `@media print`, zero grafici a torta/ciambella/radar, legenda metodologica inclusa) ed esportalo in PDF quando richiesto.

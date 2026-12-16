@@ -1,5 +1,5 @@
 name: controllo-di-gestione
-version: "3.0.1"
+version: "3.0.2"
 description: 'Italian SME CFO and management controller: built-in Italian accounting (Codice Civile, OIC, PFN, DSCR, NWC, CAPEX, leasing, multi-entity consolidation), zero-ceremony ERP/SQL/Brain auto-discovery and self-adaptation, multi-scope reconciliation bridges, 13-week cash forecast, profitability analysis, and interactive nadicode-ui Jev cockpits.'
 author: nadicode
 license: Proprietary
