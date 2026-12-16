@@ -6,12 +6,12 @@ plugins:
   - fatture-elettroniche
   - public-holidays
 model:
-  default: anthropic/claude-haiku-5.5
+  default: google/gemini-4-neon
 fallback_providers:
 - provider: nadicode-api
-  model: openai/gpt-6.2-sol
+  model: anthropic/claude-sonnet-5.5
 - provider: nadicode-api
-  model: google/gemini-4-neon
+  model: openai/gpt-6.2-sol
 agent:
-  reasoning_effort: medium
+  reasoning_effort: high
   max_turns: 200
